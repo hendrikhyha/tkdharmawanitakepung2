@@ -76,6 +76,16 @@ Pastikan tahun ajaran aktif telah diatur di database (Secara default, database s
 2. Klik **Tambah Orang Tua**, masukkan nama, email, password, dan No. HP lalu simpan.
    * *Catatan: Admin juga memiliki kendali penuh untuk me-reset atau mengubah password akun Orang Tua melalui menu aksi **(•••) -> Ubah Password**.*
 
+### Langkah 4: Monitoring & Manajemen Raport Siswa (`/admin/raport`)
+Admin sekolah dapat memantau dan mengawasi proses penilaian raport di seluruh kelas:
+1. Masuk ke menu **Raport Siswa** di sidebar.
+2. Pilih **Semester 1** atau **Semester 2**.
+3. **Statistik Progres**: Menampilkan total siswa, jumlah raport selesai (finalized), draft, dan belum dibuat di seluruh sekolah.
+4. **Monitoring per Kelas**: Menampilkan kartu kelas dengan tingkat penyelesaian dan guru kelas yang bertanggung jawab.
+5. **Unduh Leger Nilai (Excel)**: Mengunduh buku tabulasi master nilai raport per kelas ke file spreadsheet `.xlsx` resmi lengkap dengan rekap kehadiran dan tanda tangan kepala sekolah.
+6. **Buka Kunci Raport (Unfinalize)**: Jika guru telah memfinalisasi raport tetapi mendapati ada kesalahan pengisian nilai/narasi, Admin dapat menekan tombol **Buka Kunci** pada siswa bersangkutan agar status raport kembali menjadi *DRAFT* dan guru dapat merevisinya.
+7. **Kelola Aspek & Indikator (`/admin/raport/aspects`)**: Admin dapat mengkustomisasi butir indikator capaian pada 6 aspek perkembangan PAUD (tambah indikator baru, ubah teks, serta aktifkan/nonaktifkan indikator).
+
 ---
 
 ## 👩‍🏫 3. Alur Kerja Guru (Teacher Workspace)
@@ -144,6 +154,31 @@ Guru dapat meng-*generate* laporan kegiatan secara otomatis.
 ### 3.4 Data Siswa (`/teacher/students`)
 Guru dapat mengklik menu **Siswa** di sidebar untuk melihat dan mengelola daftar siswa yang terdaftar.
 
+### 3.5 Raport Siswa (`/teacher/raport`)
+Fitur penilaian capaian perkembangan anak didik PAUD semesteran berbasis 6 Aspek Perkembangan:
+1. **Daftar Raport Kelas**: Pilih semester (Semester 1 atau 2). Guru dapat membuat raport seluruh siswa sekaligus dengan tombol **Buat Raport Kelas**.
+2. **Pengisian Raport (`/teacher/raport/[id]`)**:
+   - **6 Aspek Perkembangan PAUD**:
+     - *Nilai Agama & Moral (NAM)*
+     - *Fisik Motorik (FM)*
+     - *Kognitif (KOG)*
+     - *Bahasa (BHS)*
+     - *Sosial-Emosional (SE)*
+     - *Seni (SN)*
+   - **Skala Capaian**:
+     - **BB**: Belum Berkembang
+     - **MB**: Mulai Berkembang
+     - **BSH**: Berkembang Sesuai Harapan
+     - **BSB**: Berkembang Sangat Baik
+   - **Dikte Suara (Voice Typing)**: Guru dapat menekan ikon mikrofon 🎙️ untuk mendikte narasi catatan anak tanpa harus mengetik manual di ponsel.
+   - **Rekap Kehadiran Otomatis**: Hadir, Sakit, Izin, Alpha, dan tingkat kehadiran dihitung secara otomatis dari rekap absensi harian semester berjalan.
+   - **Catatan Umum & Pesan Guru**: Catatan pertumbuhan dan saran pendampingan untuk orang tua.
+3. **Simpan Draft & Finalisasi**:
+   - Klik **Simpan Draft** selama proses pengisian.
+   - Klik **Finalisasi** jika seluruh penilaian sudah selesai. Raport yang telah difinalisasi akan otomatis dapat dilihat dan diunduh oleh Orang Tua siswa bersangkutan.
+4. **Cetak Raport Resmi**:
+   - Guru dapat mengklik tombol **Cetak Dokumen** / **Cetak Raport** untuk membuka format cetak resmi berstandar PAUD Dharma Wanita (lengkap dengan kop yayasan, biodata siswa, skala penilaian, catatan, dan kolom tanda tangan pengesahan).
+
 ---
 
 ## 👨‍👩‍👧 4. Alur Orang Tua (Parent Workspace)
@@ -171,6 +206,15 @@ Orang Tua dapat memantau aktivitas harian anaknya melalui antarmuka yang didesai
 ### 4.4 Profil Saya (`/parent/profile`)
 1. Klik menu **Profil** di sidebar.
 2. Menampilkan informasi akun, email, nomor telepon/WhatsApp, dan alamat Orang Tua.
+
+### 4.5 Raport Anak (`/parent/raport`)
+1. Klik menu **Raport** di sidebar.
+2. Daftar raport semester yang telah difinalisasi oleh guru akan muncul.
+3. Klik **Lihat Raport** untuk membuka detail capaian anak:
+   - Capaian 6 Aspek Perkembangan PAUD lengkap dengan narasi guru kelas.
+   - Rekapitulasi kehadiran semester (kehadiran, sakit, izin, tanpa keterangan, %).
+   - Catatan perkembangan umum dan pesan motivasi untuk orang tua.
+4. **Cetak / Unduh PDF**: Klik tombol **Cetak / Unduh PDF** untuk mencetak fisik atau menyimpan file raport resmi berformat kop surat TK Dharma Wanita Kepung II ke memori perangkat.
 
 ---
 

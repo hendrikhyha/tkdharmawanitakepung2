@@ -54,7 +54,7 @@ export default function LoginForm() {
           id="login-email"
           type="email"
           autoComplete="email"
-          placeholder="guru@tkdharmawanita.sch.id"
+          placeholder="user@tkdwkepung2.web.id"
           {...register("email")}
           className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 backdrop-blur-sm transition focus:border-yellow-400/60 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-yellow-400/30"
         />

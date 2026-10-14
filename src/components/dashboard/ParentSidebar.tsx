@@ -10,6 +10,7 @@ import {
   X,
   BookOpenCheck,
   TrendingUp,
+  Award,
 } from "lucide-react";
 import LogoutButton from "@/components/shared/LogoutButton";
 import { UserProfile } from "@/types/user";
@@ -21,6 +22,7 @@ const navItems = [
   { href: "/parent/gallery", label: "Galeri Foto", icon: ImageIcon },
   { href: "/parent/attendance", label: "Kehadiran", icon: BookOpenCheck },
   { href: "/parent/progress", label: "Perkembangan", icon: TrendingUp },
+  { href: "/parent/raport", label: "Raport", icon: Award },
   { href: "/parent/profile", label: "Profil", icon: User },
 ];
 
