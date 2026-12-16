@@ -70,7 +70,6 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Build Signed Release APK (if keystore secret is configured)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         working-directory: mobile/android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -78,6 +77,10 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 tidak diatur, melewati build signed release APK."
+            exit 0
+          fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
           export ANDROID_KEYSTORE_PATH="$(pwd)/release.keystore"
           ./gradlew assembleRelease
