@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Android build artifacts & local config
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/captures/
+android/.idea/
+android/capacitor-cordova-android-plugins/
+
+# Keystores & signing secrets
+*.keystore
+*.jks
+key.properties
+
+# OS / Misc
+.DS_Store
+*.log

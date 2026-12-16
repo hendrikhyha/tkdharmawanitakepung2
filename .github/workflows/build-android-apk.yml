@@ -1,0 +1,100 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: "Production Web URL (opsional; default memakai Secret/Variable MOBILE_APP_URL)"
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-android-apk.yml"
+    tags:
+      - "mobile-v*"
+
+jobs:
+  build-apk:
+    name: Build Android APK (Capacitor)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "mobile/package-lock.json"
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Configure MOBILE_APP_URL & sync Capacitor
+        working-directory: mobile
+        env:
+          INPUT_URL: ${{ github.event.inputs.app_url }}
+          SECRET_URL: ${{ secrets.MOBILE_APP_URL }}
+          VAR_URL: ${{ vars.MOBILE_APP_URL }}
+        run: |
+          APP_URL="${INPUT_URL:-${SECRET_URL:-$VAR_URL}}"
+          if [ -z "$APP_URL" ]; then
+            echo "::error::MOBILE_APP_URL belum diatur. Isi di Settings -> Secrets and variables -> Actions (MOBILE_APP_URL) atau masukkan pada input app_url saat Run workflow."
+            exit 1
+          fi
+          echo "MOBILE_APP_URL=$APP_URL" > .env
+          echo "MOBILE_ALLOW_CLEARTEXT=false" >> .env
+          npx cap sync android
+
+      - name: Make Gradle wrapper executable
+        working-directory: mobile/android
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+
+      - name: Build Signed Release APK (if keystore secret is configured)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
+          export ANDROID_KEYSTORE_PATH="$(pwd)/release.keystore"
+          ./gradlew assembleRelease
+          rm -f release.keystore
+
+      - name: Collect APK artifacts
+        run: |
+          mkdir -p mobile-apks
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk mobile-apks/jurnal-tk-dw-kepung2-debug.apk
+          if [ -f mobile/android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp mobile/android/app/build/outputs/apk/release/app-release.apk mobile-apks/jurnal-tk-dw-kepung2-release.apk
+          fi
+          ls -lh mobile-apks/
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jurnal-tk-android-apk
+          path: mobile-apks/*.apk
+          retention-days: 30
